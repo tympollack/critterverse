@@ -327,7 +327,7 @@ describe('CritterAssembler Engine', () => {
   });
 
   describe('exportToCardThumbnail', () => {
-    let mockContext: Record<string, any>;
+    let mockContext: Record<string, ReturnType<typeof vi.fn>>;
 
     beforeEach(() => {
       mockContext = {
