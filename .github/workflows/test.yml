@@ -30,6 +30,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: ESLint
+        run: npm run lint
+
       - name: File size lint
         run: npm run lint:filesize
 
