@@ -21,9 +21,9 @@ jobs:
     if: endsWith(github.ref_name, '-staging')
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: latest
 
@@ -49,7 +49,7 @@ jobs:
 
       - name: Notify staging deploy
         if: always()
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@v4.1.0
         with:
           payload: |
             {
@@ -68,9 +68,9 @@ jobs:
     if: "!endsWith(github.ref_name, '-staging')"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: latest
 
@@ -103,7 +103,7 @@ jobs:
 
       - name: Notify production deploy
         if: always()
-        uses: slackapi/slack-github-action@v1.26.0
+        uses: slackapi/slack-github-action@v4.1.0
         with:
           payload: |
             {
